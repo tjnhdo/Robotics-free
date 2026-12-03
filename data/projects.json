@@ -1,0 +1,905 @@
+[
+  {
+    "id": "xe-tranh-vat-can",
+    "title": "Xe Tránh Vật Cản",
+    "emoji": "🚗",
+    "level": 1,
+    "time": "30 phút",
+    "color": "#2563EB",
+    "story": "Xe robot đi giao hàng nhưng đường có hộp, người, xe khác. Xe phải tự thấy vật cản và tự tránh.",
+    "question": "Hỏi: Xe có tự tránh vật cản không?",
+    "components": [
+      "arduino-uno",
+      "hcsr04",
+      "dc-motor",
+      "l298n",
+      "chassis",
+      "caster",
+      "breadboard",
+      "jumper",
+      "pin-9v"
+    ],
+    "wires": [
+      [
+        "arduino-5v",
+        "hcsr04-vcc"
+      ],
+      [
+        "arduino-gnd",
+        "hcsr04-gnd"
+      ],
+      [
+        "arduino-d6",
+        "hcsr04-trig"
+      ],
+      [
+        "arduino-d7",
+        "hcsr04-echo"
+      ],
+      [
+        "arduino-d9",
+        "dc-motor-in1"
+      ],
+      [
+        "arduino-d10",
+        "dc-motor-in2"
+      ]
+    ],
+    "blocks": [
+      {
+        "id": "loop",
+        "label": "Lặp mãi",
+        "code": "while(true){"
+      },
+      {
+        "id": "if-sieuam",
+        "label": "Nếu siêu âm < 15cm",
+        "code": "if (docSieuAm() < 15){"
+      },
+      {
+        "id": "else",
+        "label": "Ngược lại",
+        "code": "} else {"
+      },
+      {
+        "id": "close",
+        "label": "Đóng ngoặc }",
+        "code": "}"
+      },
+      {
+        "id": "tien",
+        "label": "Tiến thẳng",
+        "code": "tien(150);"
+      },
+      {
+        "id": "lui",
+        "label": "Lùi",
+        "code": "lui(150);"
+      },
+      {
+        "id": "re-phai",
+        "label": "Rẽ phải",
+        "code": "rePhai(150);"
+      },
+      {
+        "id": "re-trai",
+        "label": "Rẽ trái",
+        "code": "reTrai(150);"
+      },
+      {
+        "id": "dung",
+        "label": "Dừng",
+        "code": "dung();"
+      },
+      {
+        "id": "delay",
+        "label": "Đợi 500ms",
+        "code": "delay(500);"
+      },
+      {
+        "id": "batden",
+        "label": "Bật đèn",
+        "code": "batDen();"
+      }
+    ],
+    "sample": [
+      "while(true){",
+      "if (docSieuAm() < 15){",
+      "dung();",
+      "lui(150);",
+      "delay(500);",
+      "rePhai(150);",
+      "} else {",
+      "tien(150);",
+      "}",
+      "}"
+    ],
+    "explain": "Siêu âm đo khoảng cách. < 15cm là gần quá → Dừng → Lùi → Rẽ. Ngược lại thì cứ Tiến.",
+    "sim": "car",
+    "win": "Tới cờ đích 🏁 mà không tông.",
+    "sensors": [
+      "Siêu âm: đo cm tới vật cản",
+      "Đèn giao thông: Xanh / Vàng / Đỏ"
+    ],
+    "hero": "/components/chassis.png",
+    "roles": {
+      "arduino-uno": "Bộ não - đọc cảm biến, ra lệnh cho xe.",
+      "hcsr04": "Mắt của xe - đo khoảng cách tới vật cản.",
+      "dc-motor": "Chân của xe - quay bánh xe.",
+      "l298n": "Cơ bắp - giúp Arduino điều khiển mô tơ mạnh.",
+      "chassis": "Khung xe - chỗ gắn mọi thứ.",
+      "breadboard": "Bàn cắm - chỗ cắm dây không cần hàn.",
+      "jumper": "Dây nối - nối các linh kiện lại.",
+      "pin-9v": "Pin - cấp điện cho xe."
+    }
+  },
+  {
+    "id": "nha-tu-dong",
+    "title": "Nhà Tự Động — Đèn Tự Bật Khi Có Người",
+    "emoji": "🏠",
+    "level": 1,
+    "time": "25 phút",
+    "color": "#F59E0B",
+    "story": "Mẹ hay quên tắt đèn. Nhà thông minh sẽ: có người + trời tối → đèn tự bật. Không có người → đèn tự tắt.",
+    "question": "Hỏi: Đèn có tự bật khi có người vào phòng tối không?",
+    "components": [
+      "arduino-uno",
+      "pir",
+      "ldr",
+      "led",
+      "buzzer",
+      "breadboard",
+      "jumper",
+      "box"
+    ],
+    "wires": [
+      [
+        "arduino-5v",
+        "pir-vcc"
+      ],
+      [
+        "arduino-gnd",
+        "pir-gnd"
+      ],
+      [
+        "arduino-d2",
+        "pir-out"
+      ],
+      [
+        "arduino-a0",
+        "ldr-a0"
+      ],
+      [
+        "arduino-d9",
+        "led-anode"
+      ]
+    ],
+    "blocks": [
+      {
+        "id": "loop",
+        "label": "Lặp mãi",
+        "code": "while(true){"
+      },
+      {
+        "id": "if-nguoi-toi",
+        "label": "Nếu có người VÀ trời tối",
+        "code": "if (coNguoi() && troiToi()){"
+      },
+      {
+        "id": "else",
+        "label": "Ngược lại",
+        "code": "} else {"
+      },
+      {
+        "id": "close",
+        "label": "Đóng ngoặc }",
+        "code": "}"
+      },
+      {
+        "id": "batden",
+        "label": "Bật đèn",
+        "code": "batDen();"
+      },
+      {
+        "id": "tatden",
+        "label": "Tắt đèn",
+        "code": "tatDen();"
+      },
+      {
+        "id": "keucoi",
+        "label": "Kêu còi (báo có người)",
+        "code": "keuCoi();"
+      },
+      {
+        "id": "delay",
+        "label": "Đợi 500ms",
+        "code": "delay(500);"
+      },
+      {
+        "id": "dung",
+        "label": "Đứng yên (không làm gì)",
+        "code": "dung();"
+      }
+    ],
+    "sample": [
+      "while(true){",
+      "if (coNguoi() && troiToi()){",
+      "batDen();",
+      "} else {",
+      "tatDen();",
+      "}",
+      "}"
+    ],
+    "explain": "PIR biết có người. LDR biết trời tối. Cả 2 đúng cùng lúc mới bật đèn → tiết kiệm điện.",
+    "sim": "smart-home",
+    "win": "Người vào phòng tối → đèn sáng. Người ra → đèn tắt.",
+    "sensors": [
+      "PIR: Có người / Không có người",
+      "LDR: Trời tối / Trời sáng",
+      "Đèn: Bật / Tắt"
+    ],
+    "hero": "/components/kit-stem.png",
+    "roles": {
+      "arduino-uno": "Bộ não.",
+      "pir": "Mắt thấy người - có người thì báo.",
+      "ldr": "Mắt thấy sáng / tối.",
+      "led": "Đèn trong nhà.",
+      "buzzer": "Còi báo khi có người (tùy chọn).",
+      "breadboard": "Bàn cắm.",
+      "jumper": "Dây nối.",
+      "box": "Nhà mô hình."
+    }
+  },
+  {
+    "id": "quat-tu-dong",
+    "title": "Quạt Tự Động Theo Nhiệt Độ",
+    "emoji": "🌀",
+    "level": 1,
+    "time": "25 phút",
+    "color": "#06B6D4",
+    "story": "Trời nóng mà quên bật quạt thì sao? Quạt sẽ tự quay nhanh khi nóng, quay chậm khi mát, tắt khi lạnh.",
+    "question": "Hỏi: Nóng thì quạt quay nhanh hơn không?",
+    "components": [
+      "arduino-uno",
+      "dht11",
+      "fan",
+      "relay",
+      "lcd",
+      "breadboard",
+      "jumper"
+    ],
+    "wires": [
+      [
+        "arduino-5v",
+        "dht11-vcc"
+      ],
+      [
+        "arduino-gnd",
+        "dht11-gnd"
+      ],
+      [
+        "arduino-d2",
+        "dht11-data"
+      ],
+      [
+        "arduino-d9",
+        "relay-in"
+      ]
+    ],
+    "blocks": [
+      {
+        "id": "loop",
+        "label": "Lặp mãi",
+        "code": "while(true){"
+      },
+      {
+        "id": "if-nong",
+        "label": "Nếu nhiệt độ > 30°C",
+        "code": "if (nhietDo() > 30){"
+      },
+      {
+        "id": "else",
+        "label": "Ngược lại",
+        "code": "} else {"
+      },
+      {
+        "id": "close",
+        "label": "Đóng ngoặc }",
+        "code": "}"
+      },
+      {
+        "id": "batquat",
+        "label": "Bật quạt",
+        "code": "batQuat();"
+      },
+      {
+        "id": "tatquat",
+        "label": "Tắt quạt",
+        "code": "tatQuat();"
+      },
+      {
+        "id": "quatnhanh",
+        "label": "Quạt quay nhanh",
+        "code": "quatNhanh();"
+      },
+      {
+        "id": "quatcham",
+        "label": "Quạt quay chậm",
+        "code": "quatCham();"
+      },
+      {
+        "id": "delay",
+        "label": "Đợi 500ms",
+        "code": "delay(500);"
+      }
+    ],
+    "sample": [
+      "while(true){",
+      "if (nhietDo() > 30){",
+      "quatNhanh();",
+      "} else {",
+      "quatCham();",
+      "}",
+      "}"
+    ],
+    "explain": "DHT11 đo nhiệt độ. > 30°C là nóng → quạt nhanh. ≤ 30°C → quạt chậm. Thử kéo thanh nhiệt độ!",
+    "sim": "fan",
+    "win": "Kéo nhiệt độ lên 35°C → quạt quay nhanh. Kéo xuống 25°C → quạt chậm / tắt.",
+    "sensors": [
+      "Nhiệt độ: °C (kéo thanh trượt)",
+      "Quạt: Tắt / Chậm / Nhanh"
+    ],
+    "hero": "/components/fan.png",
+    "roles": {
+      "arduino-uno": "Bộ não.",
+      "dht11": "Cảm biến nóng / lạnh.",
+      "relay": "Công tắc tự động - bật / tắt quạt.",
+      "fan": "Quạt - quay khi trời nóng.",
+      "breadboard": "Bàn cắm.",
+      "jumper": "Dây nối."
+    }
+  },
+  {
+    "id": "thung-rac",
+    "title": "Thùng Rác Tự Mở Nắp",
+    "emoji": "🗑️",
+    "level": 1,
+    "time": "25 phút",
+    "color": "#22C55E",
+    "story": "Tay bẩn mà phải mở nắp thùng rác thì dơ lắm. Thùng rác sẽ tự mở nắp khi có người đưa rác tới gần.",
+    "question": "Hỏi: Người tới gần thì nắp có tự mở không?",
+    "components": [
+      "arduino-uno",
+      "hcsr04",
+      "sg90",
+      "buzzer",
+      "breadboard",
+      "jumper",
+      "box"
+    ],
+    "wires": [
+      [
+        "arduino-5v",
+        "hcsr04-vcc"
+      ],
+      [
+        "arduino-gnd",
+        "hcsr04-gnd"
+      ],
+      [
+        "arduino-d6",
+        "hcsr04-trig"
+      ],
+      [
+        "arduino-d7",
+        "hcsr04-echo"
+      ],
+      [
+        "arduino-d9",
+        "sg90-signal"
+      ]
+    ],
+    "blocks": [
+      {
+        "id": "loop",
+        "label": "Lặp mãi",
+        "code": "while(true){"
+      },
+      {
+        "id": "if-gan",
+        "label": "Nếu siêu âm < 15cm",
+        "code": "if (docSieuAm() < 15){"
+      },
+      {
+        "id": "else",
+        "label": "Ngược lại",
+        "code": "} else {"
+      },
+      {
+        "id": "close",
+        "label": "Đóng ngoặc }",
+        "code": "}"
+      },
+      {
+        "id": "monap",
+        "label": "Mở nắp",
+        "code": "moNap();"
+      },
+      {
+        "id": "dongnap",
+        "label": "Đóng nắp",
+        "code": "dongNap();"
+      },
+      {
+        "id": "delay",
+        "label": "Đợi 500ms",
+        "code": "delay(500);"
+      },
+      {
+        "id": "keucoi",
+        "label": "Kêu còi (rác đã bỏ xong)",
+        "code": "keuCoi();"
+      }
+    ],
+    "sample": [
+      "while(true){",
+      "if (docSieuAm() < 15){",
+      "moNap();",
+      "delay(500);",
+      "} else {",
+      "dongNap();",
+      "}",
+      "}"
+    ],
+    "explain": "Siêu âm thấy tay / rác gần (< 15cm) → servo quay mở nắp. Xa ra → đóng nắp lại.",
+    "sim": "bin",
+    "win": "Bấm 'Cho người mang rác tới' → nắp mở. Người đi xa → nắp đóng.",
+    "sensors": [
+      "Siêu âm: cm tới tay / rác",
+      "Nắp: Mở / Đóng"
+    ],
+    "hero": "/components/sg90.png",
+    "roles": {
+      "arduino-uno": "Bộ não.",
+      "hcsr04": "Mắt thấy người tới gần.",
+      "sg90": "Tay mở nắp - quay mở / đóng.",
+      "breadboard": "Bàn cắm.",
+      "jumper": "Dây nối.",
+      "box": "Thùng rác mô hình."
+    }
+  },
+  {
+    "id": "do-duong",
+    "title": "Xe Dò Đường Theo Vạch Đen",
+    "emoji": "〰️",
+    "level": 2,
+    "time": "30 phút",
+    "color": "#8B5CF6",
+    "story": "Xe phải đi theo vạch đen trên sàn như đi theo đường ray. Mắt IR nhìn xuống đất để biết xe có đang trên vạch không.",
+    "question": "Hỏi: Xe có đi đúng vạch đen không?",
+    "components": [
+      "arduino-uno",
+      "ir-line",
+      "dc-motor",
+      "l298n",
+      "chassis",
+      "caster",
+      "breadboard",
+      "jumper",
+      "pin-9v"
+    ],
+    "wires": [
+      [
+        "arduino-5v",
+        "ir-line-vcc"
+      ],
+      [
+        "arduino-gnd",
+        "ir-line-gnd"
+      ],
+      [
+        "arduino-d2",
+        "ir-line-out"
+      ],
+      [
+        "arduino-d9",
+        "dc-motor-in1"
+      ],
+      [
+        "arduino-d10",
+        "dc-motor-in2"
+      ]
+    ],
+    "blocks": [
+      {
+        "id": "loop",
+        "label": "Lặp mãi",
+        "code": "while(true){"
+      },
+      {
+        "id": "if-vach",
+        "label": "Nếu thấy vạch đen",
+        "code": "if (thayVachDen()){"
+      },
+      {
+        "id": "else",
+        "label": "Ngược lại (lạc vạch)",
+        "code": "} else {"
+      },
+      {
+        "id": "close",
+        "label": "Đóng ngoặc }",
+        "code": "}"
+      },
+      {
+        "id": "tien",
+        "label": "Tiến thẳng",
+        "code": "tien(150);"
+      },
+      {
+        "id": "re-phai",
+        "label": "Rẽ phải (tìm vạch)",
+        "code": "rePhai(150);"
+      },
+      {
+        "id": "re-trai",
+        "label": "Rẽ trái (tìm vạch)",
+        "code": "reTrai(150);"
+      },
+      {
+        "id": "dung",
+        "label": "Dừng",
+        "code": "dung();"
+      },
+      {
+        "id": "delay",
+        "label": "Đợi 500ms",
+        "code": "delay(500);"
+      }
+    ],
+    "sample": [
+      "while(true){",
+      "if (thayVachDen()){",
+      "tien(150);",
+      "} else {",
+      "rePhai(150);",
+      "}",
+      "}"
+    ],
+    "explain": "IR nhìn xuống: thấy vạch đen → Tiến. Không thấy → Rẽ phải để tìm lại vạch.",
+    "sim": "line",
+    "win": "Xe đi theo vạch đen tới đích mà không lạc ra ngoài.",
+    "sensors": [
+      "IR dò đường: Thấy vạch / Lạc vạch",
+      "Xe: đang trên vạch hay ngoài vạch"
+    ],
+    "hero": "/components/chassis.png",
+    "roles": {
+      "arduino-uno": "Bộ não.",
+      "ir-line": "Mắt dò vạch - thấy vạch đen.",
+      "dc-motor": "Chân xe.",
+      "l298n": "Cơ bắp.",
+      "chassis": "Khung xe.",
+      "breadboard": "Bàn cắm.",
+      "jumper": "Dây nối."
+    }
+  },
+  {
+    "id": "tuoi-cay",
+    "title": "Tưới Cây Tự Động",
+    "emoji": "🌱",
+    "level": 2,
+    "time": "30 phút",
+    "color": "#10B981",
+    "story": "Đi chơi quên tưới cây, cây héo mất. Hệ thống sẽ tự tưới khi đất khô, tự tắt khi đất đủ ẩm.",
+    "question": "Hỏi: Đất khô thì bơm có tự tưới không?",
+    "components": [
+      "arduino-uno",
+      "soil",
+      "pump",
+      "relay",
+      "dht11",
+      "lcd",
+      "breadboard",
+      "jumper"
+    ],
+    "wires": [
+      [
+        "arduino-5v",
+        "soil-vcc"
+      ],
+      [
+        "arduino-gnd",
+        "soil-gnd"
+      ],
+      [
+        "arduino-a0",
+        "soil-a0"
+      ],
+      [
+        "arduino-d9",
+        "relay-in"
+      ]
+    ],
+    "blocks": [
+      {
+        "id": "loop",
+        "label": "Lặp mãi",
+        "code": "while(true){"
+      },
+      {
+        "id": "if-kho",
+        "label": "Nếu độ ẩm đất < 30%",
+        "code": "if (doAmDat() < 30){"
+      },
+      {
+        "id": "else",
+        "label": "Ngược lại",
+        "code": "} else {"
+      },
+      {
+        "id": "close",
+        "label": "Đóng ngoặc }",
+        "code": "}"
+      },
+      {
+        "id": "bomnuoc",
+        "label": "Bơm nước",
+        "code": "bomNuoc();"
+      },
+      {
+        "id": "dungbom",
+        "label": "Dừng bơm",
+        "code": "dungBom();"
+      },
+      {
+        "id": "delay",
+        "label": "Đợi 500ms",
+        "code": "delay(500);"
+      }
+    ],
+    "sample": [
+      "while(true){",
+      "if (doAmDat() < 30){",
+      "bomNuoc();",
+      "delay(500);",
+      "} else {",
+      "dungBom();",
+      "}",
+      "}"
+    ],
+    "explain": "Cảm biến độ ẩm đất < 30% là khô → bơm chạy. ≥ 30% là đủ ẩm → bơm tắt. Đất sẽ khô dần theo thời gian, bơm sẽ làm đất ướt lại.",
+    "sim": "water",
+    "win": "Đất khô < 30% → bơm tưới, giọt nước rơi, đất ướt lên > 50%.",
+    "sensors": [
+      "Độ ẩm đất: % (khô dần theo thời gian)",
+      "Bơm: Đang tưới / Tắt"
+    ],
+    "hero": "/components/kit-stem.png",
+    "roles": {
+      "arduino-uno": "Bộ não.",
+      "soil": "Ngón tay cắm xuống đất - đo đất khô hay ướt.",
+      "relay": "Công tắc tự động.",
+      "pump": "Bơm - bơm nước khi đất khô.",
+      "breadboard": "Bàn cắm.",
+      "jumper": "Dây nối."
+    }
+  },
+  {
+    "id": "den-giao-thong",
+    "title": "Đèn Giao Thông Tự Động",
+    "emoji": "🚦",
+    "level": 1,
+    "time": "25 phút",
+    "color": "#EF4444",
+    "story": "Ngã tư cần đèn: Xanh cho xe đi, Vàng chậm lại, Đỏ dừng. Người đi bộ bấm nút thì đèn cho người qua.",
+    "question": "Hỏi: Đèn có đổi đúng Xanh → Vàng → Đỏ không? Xe có dừng khi đèn đỏ?",
+    "components": [
+      "arduino-uno",
+      "led",
+      "button",
+      "buzzer",
+      "breadboard",
+      "jumper",
+      "box"
+    ],
+    "wires": [
+      [
+        "arduino-5v",
+        "led-anode"
+      ],
+      [
+        "arduino-gnd",
+        "led-cathode"
+      ],
+      [
+        "arduino-d2",
+        "button-d2"
+      ],
+      [
+        "arduino-d9",
+        "buzzer-plus"
+      ]
+    ],
+    "blocks": [
+      {
+        "id": "loop",
+        "label": "Lặp mãi",
+        "code": "while(true){"
+      },
+      {
+        "id": "if-nut",
+        "label": "Nếu người bấm nút",
+        "code": "if (nutBam()){"
+      },
+      {
+        "id": "else",
+        "label": "Ngược lại",
+        "code": "} else {"
+      },
+      {
+        "id": "close",
+        "label": "Đóng ngoặc }",
+        "code": "}"
+      },
+      {
+        "id": "denxanh",
+        "label": "Đèn XANH cho xe đi",
+        "code": "denXanh();"
+      },
+      {
+        "id": "denvang",
+        "label": "Đèn VÀNG chậm lại",
+        "code": "denVang();"
+      },
+      {
+        "id": "dendo",
+        "label": "Đèn ĐỎ dừng + cho người qua",
+        "code": "denDo();"
+      },
+      {
+        "id": "delay",
+        "label": "Đợi 500ms",
+        "code": "delay(500);"
+      },
+      {
+        "id": "keucoi",
+        "label": "Kêu còi (báo qua đường)",
+        "code": "keuCoi();"
+      }
+    ],
+    "sample": [
+      "while(true){",
+      "denXanh();",
+      "delay(500);",
+      "denVang();",
+      "delay(500);",
+      "denDo();",
+      "delay(500);",
+      "}"
+    ],
+    "explain": "Đèn chạy theo vòng: Xanh → Vàng → Đỏ → lại Xanh. Xe chỉ đi khi Xanh, dừng khi Đỏ. Người bấm nút → ưu tiên cho người qua.",
+    "sim": "traffic",
+    "win": "Đèn đổi đúng vòng, xe dừng khi đỏ, người qua đường an toàn khi bấm nút.",
+    "sensors": [
+      "Đèn: Xanh / Vàng / Đỏ",
+      "Xe: Đang đi / Đang dừng",
+      "Người: Đang chờ / Đang qua"
+    ],
+    "hero": "/components/led.png",
+    "roles": {
+      "arduino-uno": "Bộ não.",
+      "led": "3 đèn Xanh - Vàng - Đỏ.",
+      "button": "Nút người đi bộ bấm.",
+      "buzzer": "Còi kêu khi được qua đường.",
+      "breadboard": "Bàn cắm.",
+      "jumper": "Dây nối."
+    }
+  },
+  {
+    "id": "cua-tu-dong",
+    "title": "Cửa Tự Động Mở Khi Có Người",
+    "emoji": "🚪",
+    "level": 2,
+    "time": "30 phút",
+    "color": "#EC4899",
+    "story": "Cửa siêu thị tự mở khi có khách tới. Cửa nhà mình cũng làm được: PIR thấy người → servo mở cửa → người qua xong → đóng lại.",
+    "question": "Hỏi: Người tới gần cửa thì cửa có tự mở không?",
+    "components": [
+      "arduino-uno",
+      "pir",
+      "sg90",
+      "buzzer",
+      "hcsr04",
+      "breadboard",
+      "jumper",
+      "box"
+    ],
+    "wires": [
+      [
+        "arduino-5v",
+        "pir-vcc"
+      ],
+      [
+        "arduino-gnd",
+        "pir-gnd"
+      ],
+      [
+        "arduino-d2",
+        "pir-out"
+      ],
+      [
+        "arduino-d9",
+        "sg90-signal"
+      ]
+    ],
+    "blocks": [
+      {
+        "id": "loop",
+        "label": "Lặp mãi",
+        "code": "while(true){"
+      },
+      {
+        "id": "if-nguoi",
+        "label": "Nếu có người gần cửa",
+        "code": "if (coNguoi()){"
+      },
+      {
+        "id": "else",
+        "label": "Ngược lại",
+        "code": "} else {"
+      },
+      {
+        "id": "close",
+        "label": "Đóng ngoặc }",
+        "code": "}"
+      },
+      {
+        "id": "mocua",
+        "label": "Mở cửa",
+        "code": "moCua();"
+      },
+      {
+        "id": "dongcua",
+        "label": "Đóng cửa",
+        "code": "dongCua();"
+      },
+      {
+        "id": "delay",
+        "label": "Đợi 500ms",
+        "code": "delay(500);"
+      },
+      {
+        "id": "keucoi",
+        "label": "Kêu còi (chào khách)",
+        "code": "keuCoi();"
+      }
+    ],
+    "sample": [
+      "while(true){",
+      "if (coNguoi()){",
+      "moCua();",
+      "delay(500);",
+      "} else {",
+      "dongCua();",
+      "}",
+      "}"
+    ],
+    "explain": "PIR thấy người gần cửa → servo quay mở cửa. Người đi xa → đóng cửa lại.",
+    "sim": "door",
+    "win": "Người tới cửa → cửa mở, người qua xong → cửa đóng.",
+    "sensors": [
+      "PIR: Có người / Không có người",
+      "Cửa: Mở / Đóng"
+    ],
+    "hero": "/components/sg90.png",
+    "roles": {
+      "arduino-uno": "Bộ não.",
+      "pir": "Mắt thấy người tới cửa.",
+      "sg90": "Tay mở cửa.",
+      "buzzer": "Còi chào khách.",
+      "breadboard": "Bàn cắm.",
+      "jumper": "Dây nối."
+    }
+  }
+]

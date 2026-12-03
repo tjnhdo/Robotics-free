@@ -1,0 +1,715 @@
+[
+  {
+    "id": "arduino-uno",
+    "name": "Arduino Uno R3",
+    "emoji": "🔵",
+    "cat": "Bo mạch",
+    "desc": "Bộ não của robot. Đọc cảm biến, ra lệnh cho động cơ / đèn.",
+    "pins": [
+      "5V",
+      "GND",
+      "D2",
+      "D3",
+      "D6",
+      "D7",
+      "D9",
+      "D10",
+      "D11",
+      "D12",
+      "A0",
+      "A1"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "nha-tu-dong",
+      "quat-tu-dong",
+      "thung-rac",
+      "do-duong",
+      "tuoi-cay",
+      "den-giao-thong",
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/arduino-uno.png",
+    "look": "Mạch xanh lá, chữ ARDUINO UNO R3, có cổng USB to bên trái."
+  },
+  {
+    "id": "arduino-nano",
+    "name": "Arduino Nano",
+    "emoji": "🔷",
+    "cat": "Bo mạch",
+    "desc": "Như Uno nhưng nhỏ hơn, gắn được vào xe nhỏ.",
+    "pins": [
+      "5V",
+      "GND",
+      "D2",
+      "D3",
+      "D6",
+      "D7",
+      "D9",
+      "D10",
+      "D11",
+      "D12",
+      "A0",
+      "A1"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "do-duong"
+    ],
+    "free": true,
+    "image": "/components/arduino-nano.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "esp32",
+    "name": "ESP32",
+    "emoji": "📶",
+    "cat": "Bo mạch",
+    "desc": "Có WiFi + Bluetooth, làm nhà thông minh điều khiển bằng điện thoại.",
+    "pins": [
+      "3V3",
+      "GND",
+      "D2",
+      "D4",
+      "D5",
+      "A0"
+    ],
+    "usedIn": [
+      "nha-tu-dong",
+      "tuoi-cay"
+    ],
+    "free": true,
+    "image": "/components/esp32.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "breadboard",
+    "name": "Breadboard (bảng mạch)",
+    "emoji": "⬜",
+    "cat": "Nguồn + Kết nối",
+    "desc": "Cắm linh kiện không cần hàn. Chỗ để nối dây.",
+    "pins": [
+      "+",
+      "-"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "nha-tu-dong",
+      "quat-tu-dong",
+      "thung-rac",
+      "do-duong",
+      "tuoi-cay",
+      "den-giao-thong",
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/breadboard.png",
+    "look": "Bảng trắng có nhiều lỗ, 2 đường đỏ / xanh ở 2 bên."
+  },
+  {
+    "id": "jumper",
+    "name": "Dây Jumper Dupont",
+    "emoji": "🔌",
+    "cat": "Nguồn + Kết nối",
+    "desc": "Dây nối các linh kiện với nhau. Đỏ = +, Đen = -.",
+    "pins": [
+      "Do",
+      "Den",
+      "Vang",
+      "Xanh"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "nha-tu-dong",
+      "quat-tu-dong",
+      "thung-rac",
+      "do-duong",
+      "tuoi-cay",
+      "den-giao-thong",
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/jumper.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "pin-9v",
+    "name": "Pin 9V + Hộp pin 4xAA",
+    "emoji": "🔋",
+    "cat": "Nguồn + Kết nối",
+    "desc": "Nguồn cho robot chạy không cần cắm USB.",
+    "pins": [
+      "+",
+      "-"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "do-duong",
+      "quat-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/pin-9v.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "usb",
+    "name": "Cáp USB",
+    "emoji": "🔗",
+    "cat": "Nguồn + Kết nối",
+    "desc": "Nạp code từ máy tính vào Arduino + cấp nguồn lúc học.",
+    "pins": [
+      "USB-A",
+      "USB-B"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "nha-tu-dong",
+      "quat-tu-dong",
+      "thung-rac",
+      "do-duong",
+      "tuoi-cay",
+      "den-giao-thong",
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/usb.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "hcsr04",
+    "name": "Cảm biến siêu âm HC-SR04",
+    "emoji": "👀",
+    "cat": "Cảm biến",
+    "desc": "Đo khoảng cách bằng sóng siêu âm như dơi. Dùng tránh vật cản, mở nắp thùng rác.",
+    "pins": [
+      "VCC",
+      "Trig",
+      "Echo",
+      "GND"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "thung-rac",
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/hcsr04.png",
+    "look": "Mạch xanh, 2 mắt tròn bạc như 2 con mắt, chữ HC-SR04."
+  },
+  {
+    "id": "pir",
+    "name": "Cảm biến chuyển động PIR HC-SR501",
+    "emoji": "🚶",
+    "cat": "Cảm biến",
+    "desc": "Phát hiện người / thú đi qua. Dùng đèn tự bật, cửa tự mở.",
+    "pins": [
+      "VCC",
+      "OUT",
+      "GND"
+    ],
+    "usedIn": [
+      "nha-tu-dong",
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/pir.png",
+    "look": "Mắt trắng hình vòm, mạch xanh, có 2 núm vàng chỉnh được."
+  },
+  {
+    "id": "dht11",
+    "name": "Cảm biến nhiệt độ + độ ẩm DHT11",
+    "emoji": "🌡️",
+    "cat": "Cảm biến",
+    "desc": "Đo nhiệt độ và độ ẩm không khí. Dùng quạt tự động khi nóng.",
+    "pins": [
+      "VCC",
+      "DATA",
+      "GND"
+    ],
+    "usedIn": [
+      "quat-tu-dong",
+      "tuoi-cay"
+    ],
+    "free": true,
+    "image": "/components/dht11.png",
+    "look": "Hộp nhựa xanh dương có lỗ, mạch đen, 3 chân."
+  },
+  {
+    "id": "ldr",
+    "name": "Cảm biến ánh sáng LDR",
+    "emoji": "🌞",
+    "cat": "Cảm biến",
+    "desc": "Biết trời sáng hay tối. Tối thì bật đèn, sáng thì tắt.",
+    "pins": [
+      "A0",
+      "GND"
+    ],
+    "usedIn": [
+      "nha-tu-dong",
+      "den-giao-thong"
+    ],
+    "free": true,
+    "image": "/components/ldr.png",
+    "look": "Con tròn nhỏ màu nâu đỏ, có vệt ngoằn ngoèo, 2 chân dài."
+  },
+  {
+    "id": "soil",
+    "name": "Cảm biến độ ẩm đất",
+    "emoji": "🌱",
+    "cat": "Cảm biến",
+    "desc": "Cắm vào đất, biết đất khô hay ướt. Khô thì tưới nước.",
+    "pins": [
+      "VCC",
+      "A0",
+      "GND"
+    ],
+    "usedIn": [
+      "tuoi-cay"
+    ],
+    "free": true,
+    "image": "/components/soil.png",
+    "look": "Que cắm có 2 răng kim loại, cắm xuống đất."
+  },
+  {
+    "id": "ir-line",
+    "name": "Cảm biến dò đường IR TCRT5000",
+    "emoji": "〰️",
+    "cat": "Cảm biến",
+    "desc": "Phân biệt vạch đen / nền trắng. Xe dò đường đi theo vạch đen.",
+    "pins": [
+      "VCC",
+      "OUT",
+      "GND"
+    ],
+    "usedIn": [
+      "do-duong"
+    ],
+    "free": true,
+    "image": "/components/ir-line.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "ir-obstacle",
+    "name": "Cảm biến vật cản hồng ngoại IR",
+    "emoji": "📡",
+    "cat": "Cảm biến",
+    "desc": "Phát hiện vật cản gần, trả về CÓ / KHÔNG.",
+    "pins": [
+      "VCC",
+      "OUT",
+      "GND"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "do-duong"
+    ],
+    "free": true,
+    "image": "/components/ir-obstacle.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "sound",
+    "name": "Cảm biến âm thanh",
+    "emoji": "🔊",
+    "cat": "Cảm biến",
+    "desc": "Nghe tiếng vỗ tay / tiếng to. Vỗ tay 1 cái bật đèn, 2 cái tắt.",
+    "pins": [
+      "VCC",
+      "A0",
+      "GND"
+    ],
+    "usedIn": [
+      "nha-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/sound.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "mq2",
+    "name": "Cảm biến khí gas MQ-2",
+    "emoji": "💨",
+    "cat": "Cảm biến",
+    "desc": "Ngửi khói / gas rò rỉ, kêu còi báo động.",
+    "pins": [
+      "VCC",
+      "A0",
+      "GND"
+    ],
+    "usedIn": [
+      "nha-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/gas.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "rain",
+    "name": "Cảm biến mưa",
+    "emoji": "🌧️",
+    "cat": "Cảm biến",
+    "desc": "Biết trời mưa để đóng cửa sổ, thu quần áo, báo động.",
+    "pins": [
+      "VCC",
+      "A0",
+      "GND"
+    ],
+    "usedIn": [
+      "nha-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/rain.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "touch",
+    "name": "Cảm biến chạm",
+    "emoji": "👆",
+    "cat": "Cảm biến",
+    "desc": "Chạm vào là bật / tắt như nút cảm ứng.",
+    "pins": [
+      "VCC",
+      "OUT",
+      "GND"
+    ],
+    "usedIn": [
+      "nha-tu-dong",
+      "den-giao-thong"
+    ],
+    "free": true,
+    "image": "/components/touch.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "button",
+    "name": "Nút bấm",
+    "emoji": "🔘",
+    "cat": "Cảm biến",
+    "desc": "Nút người đi bộ bấm để xin qua đường, nút bật / tắt.",
+    "pins": [
+      "D2",
+      "GND"
+    ],
+    "usedIn": [
+      "den-giao-thong",
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/button.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "joystick",
+    "name": "Joystick",
+    "emoji": "🕹️",
+    "cat": "Cảm biến",
+    "desc": "Cần gạt điều khiển xe / tay robot bằng tay.",
+    "pins": [
+      "VRx",
+      "VRy",
+      "SW"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can"
+    ],
+    "free": true,
+    "image": "/components/joystick.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "rfid",
+    "name": "Cảm biến RFID RC522",
+    "emoji": "💳",
+    "cat": "Cảm biến",
+    "desc": "Quẹt thẻ để mở cửa như thẻ học sinh.",
+    "pins": [
+      "SDA",
+      "SCK",
+      "MOSI",
+      "MISO"
+    ],
+    "usedIn": [
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/rfid.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "sg90",
+    "name": "Servo SG90",
+    "emoji": "🔄",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Quay đúng góc 0-180°. Mở nắp thùng rác, mở cửa, quay đầu robot.",
+    "pins": [
+      "VCC",
+      "Signal",
+      "GND"
+    ],
+    "usedIn": [
+      "thung-rac",
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/sg90.png",
+    "look": "Hộp nhựa xanh dương nhỏ, có 3 dây cam - đỏ - nâu, có cánh tay trắng."
+  },
+  {
+    "id": "dc-motor",
+    "name": "Động cơ DC + Bánh xe",
+    "emoji": "⚙️",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Quay bánh xe cho xe chạy. Càng cấp điện mạnh, xe chạy càng nhanh.",
+    "pins": [
+      "IN1",
+      "IN2"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "do-duong"
+    ],
+    "free": true,
+    "image": "/components/dc-motor.jpg",
+    "look": "Mô tơ vàng + bánh xe đen vàng, quay được."
+  },
+  {
+    "id": "l298n",
+    "name": "Mạch điều khiển động cơ L298N",
+    "emoji": "🎛️",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Cho phép Arduino điều khiển 2 động cơ: tiến / lùi / rẽ / dừng.",
+    "pins": [
+      "IN1",
+      "IN2",
+      "IN3",
+      "IN4",
+      "ENA",
+      "ENB"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "do-duong"
+    ],
+    "free": true,
+    "image": "/components/l298n.jpg",
+    "look": "Mạch đỏ, có tản nhiệt đen to, có 3 cọc xanh để vặn dây."
+  },
+  {
+    "id": "relay",
+    "name": "Module Relay 1 kênh",
+    "emoji": "🔀",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Công tắc điện tử: Arduino bật / tắt bơm nước, quạt lớn, đèn 220V.",
+    "pins": [
+      "VCC",
+      "IN",
+      "GND"
+    ],
+    "usedIn": [
+      "tuoi-cay",
+      "quat-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/relay.png",
+    "look": "Hộp xanh dương, chữ SRD-05VDC, nghe tách khi đóng."
+  },
+  {
+    "id": "buzzer",
+    "name": "Còi Buzzer",
+    "emoji": "🔔",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Kêu bíp bíp báo động, báo qua đường, báo thùng rác đầy.",
+    "pins": [
+      "Plus",
+      "Minus"
+    ],
+    "usedIn": [
+      "den-giao-thong",
+      "nha-tu-dong",
+      "thung-rac"
+    ],
+    "free": true,
+    "image": "/components/buzzer.jpg",
+    "look": "Tròn đen, kêu bíp bíp, có dấu + ."
+  },
+  {
+    "id": "led",
+    "name": "LED + LED RGB",
+    "emoji": "💡",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Đèn nhỏ nhiều màu. Làm đèn nhà, đèn giao thông, đèn báo.",
+    "pins": [
+      "Anode",
+      "Cathode"
+    ],
+    "usedIn": [
+      "nha-tu-dong",
+      "den-giao-thong",
+      "xe-tranh-vat-can"
+    ],
+    "free": true,
+    "image": "/components/led.png",
+    "look": "Bóng nhỏ tròn, chân dài - chân ngắn, đỏ / xanh / vàng."
+  },
+  {
+    "id": "lcd",
+    "name": "Màn hình LCD 16x2",
+    "emoji": "🖥️",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Hiện chữ: nhiệt độ, độ ẩm đất, số người trong phòng.",
+    "pins": [
+      "SDA",
+      "SCL"
+    ],
+    "usedIn": [
+      "quat-tu-dong",
+      "tuoi-cay",
+      "nha-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/lcd.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "pump",
+    "name": "Bơm nước mini + Ống",
+    "emoji": "💧",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Bơm nước từ chai sang chậu cây khi đất khô.",
+    "pins": [
+      "Plus",
+      "Minus"
+    ],
+    "usedIn": [
+      "tuoi-cay"
+    ],
+    "free": true,
+    "image": "/components/pump.png",
+    "look": "Bơm trắng nhỏ, có ống nước ra, 2 dây đỏ - đen."
+  },
+  {
+    "id": "fan",
+    "name": "Quạt DC mini",
+    "emoji": "🌀",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Quạt mát. Nóng thì quay nhanh, mát thì quay chậm / tắt.",
+    "pins": [
+      "Plus",
+      "Minus"
+    ],
+    "usedIn": [
+      "quat-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/fan.png",
+    "look": "Quạt vuông đen nhỏ, 7 cánh, 2 dây đỏ - đen."
+  },
+  {
+    "id": "oled",
+    "name": "Màn hình OLED 0.96",
+    "emoji": "📺",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Màn hình nhỏ hiện hình + chữ, làm mặt robot.",
+    "pins": [
+      "SDA",
+      "SCL"
+    ],
+    "usedIn": [
+      "nha-tu-dong",
+      "quat-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/oled.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "hc05",
+    "name": "Bluetooth HC-05",
+    "emoji": "📱",
+    "cat": "Động cơ / Chấp hành",
+    "desc": "Điều khiển robot bằng điện thoại qua Bluetooth.",
+    "pins": [
+      "VCC",
+      "TX",
+      "RX"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can"
+    ],
+    "free": true,
+    "image": "/components/bluetooth.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "chassis",
+    "name": "Khung xe 2WD + Bánh xe",
+    "emoji": "🚗",
+    "cat": "Khung + Bánh",
+    "desc": "Khung xe 2 bánh chủ động + 1 bánh đa hướng. Gắn động cơ, pin, cảm biến.",
+    "pins": [
+      "2x Motor",
+      "1x Caster"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "do-duong"
+    ],
+    "free": true,
+    "image": "/components/chassis.png",
+    "look": "Khung đen + 2 bánh vàng + bánh nhỏ trắng phía trước."
+  },
+  {
+    "id": "caster",
+    "name": "Bánh đa hướng (bánh xe nhỏ)",
+    "emoji": "⚪",
+    "cat": "Khung + Bánh",
+    "desc": "Bánh nhỏ giúp xe quay đầu dễ.",
+    "pins": [
+      "N/A"
+    ],
+    "usedIn": [
+      "xe-tranh-vat-can",
+      "do-duong"
+    ],
+    "free": true,
+    "image": "/components/caster.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "servo-arm",
+    "name": "Tay robot (khớp servo)",
+    "emoji": "🦾",
+    "cat": "Khung + Bánh",
+    "desc": "Tay gắp đồ bằng 2-3 servo. Gắp, nâng, thả.",
+    "pins": [
+      "Servo1",
+      "Servo2",
+      "Servo3"
+    ],
+    "usedIn": [
+      "cua-tu-dong"
+    ],
+    "free": true,
+    "image": "/components/servo-arm.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  },
+  {
+    "id": "box",
+    "name": "Hộp / Nhà mô hình",
+    "emoji": "🏠",
+    "cat": "Khung + Bánh",
+    "desc": "Làm nhà, bãi đậu, thùng rác mô hình bằng bìa / hộp.",
+    "pins": [
+      "N/A"
+    ],
+    "usedIn": [
+      "nha-tu-dong",
+      "thung-rac",
+      "den-giao-thong"
+    ],
+    "free": true,
+    "image": "/components/box.png",
+    "look": "Nhìn hình thật bên trên để nhận ra ngoài đời."
+  }
+]
