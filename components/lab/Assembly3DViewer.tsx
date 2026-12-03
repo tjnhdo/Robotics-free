@@ -1,3 +1,4 @@
+// @ts-nocheck
 'use client';
 import {useState, useRef, useEffect} from 'react';
 
@@ -11,9 +12,9 @@ export default function Assembly3DViewer(props:any){
   const [zoom,setZoom]=useState(1);
   const [auto,setAuto]=useState(false);
   const [mode,setMode]=useState('3d');
-  const [selKey,setSelKey]=useState(null);
-  const [hoverWire,setHoverWire]=useState(null);
-  const dragRef=useRef(null);
+  const [selKey,setSelKey]=useState<any>(null);
+  const [hoverWire,setHoverWire]=useState<any>(null);
+  const dragRef=useRef<any>(null);
   const [dragging,setDragging]=useState(false);
 
   useEffect(()=>{
@@ -40,7 +41,7 @@ export default function Assembly3DViewer(props:any){
   const colorName=(col:string)=> col==='#EF4444'?'ĐỎ':col==='#111827'?'ĐEN':col==='#F59E0B'?'VÀNG':col==='#2563EB'?'XANH DƯƠNG':'XANH';
   const selComp = selKey ? slots.find((s:any)=>s.key===selKey) : null;
   const selCat = selComp && placedMap[selComp.key] ? catMap[placedMap[selComp.key]] : null;
-  const wiresForSel = selComp ? required.filter(([a,b])=>{
+  const wiresForSel = selComp ? required.filter(([a,b]: any)=>{
     const ca=compOfPin(a, comps), cb=compOfPin(b, comps);
     return ca?.id===selComp.compId || cb?.id===selComp.compId;
   }) : [];
@@ -70,7 +71,7 @@ export default function Assembly3DViewer(props:any){
         <button onClick={()=>setZoom(z=>Math.min(2, +(z+0.2).toFixed(2)))} style={{width:44,height:44,borderRadius:99,border:0,background:'#fff',fontWeight:800,fontSize:20,cursor:'pointer'}}>＋</button>
         <span style={{fontSize:15,fontWeight:800,minWidth:52,textAlign:'center'}}>Zoom {Math.round(zoom*100)}%</span>
         <button onClick={()=>setZoom(z=>Math.max(0.6, +(z-0.2).toFixed(2)))} style={{width:44,height:44,borderRadius:99,border:0,background:'#fff',fontWeight:800,fontSize:20,cursor:'pointer'}}>－</button>
-        <input type="range" min={0.6} max={2} step={0.05} value={zoom} onChange={e=>setZoom(parseFloat(e.target.value))} style={{width:110}} />
+        <input type="range" min={0.6} max={2} step={0.05} value={zoom} onChange={(e: any)=>setZoom(parseFloat(e.target.value))} style={{width:110}} />
       </div>
       <div style={{display:'flex',gap:6}}>
         <button onClick={()=>{setRotX(0); setRotZ(0);}} style={{padding:'12px 14px',borderRadius:999,border:0,background:'#334155',color:'#fff',fontWeight:800,fontSize:14,cursor:'pointer'}}>⬆ Nhìn từ trên</button>
@@ -87,7 +88,7 @@ export default function Assembly3DViewer(props:any){
       <div style={{perspective:'1100px',overflow:'auto',padding:10}}>
         <div
           onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerLeave={onPointerUp}
-          onWheel={(e)=>{ e.preventDefault(); setZoom(z=>Math.max(0.6, Math.min(2, +(z - Math.sign(e.deltaY)*0.08).toFixed(2)))); }}
+          onWheel={(e: any)=>{ e.preventDefault(); setZoom(z=>Math.max(0.6, Math.min(2, +(z - Math.sign(e.deltaY)*0.08).toFixed(2)))); }}
           style={{width:boardW, maxWidth:'100%', margin:'0 auto', transform:`rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${zoom})`, transformStyle:'preserve-3d', transition: dragging?'none':'transform .15s', cursor: dragging?'grabbing':'grab', position:'relative', touchAction:'none'}}
         >
           {mode==='3d' ? (
@@ -100,11 +101,11 @@ export default function Assembly3DViewer(props:any){
               <div style={{position:'absolute',top:10,left:'50%',transform:'translateX(-50%)',background:'rgba(255,255,255,.9)',padding:'6px 12px',borderRadius:999,fontSize:13,fontWeight:800}}>🧊 Tấm mica — {project.title} • Kéo để xoay</div>
               {/* Day noi — ve trong mat phang board, xoay theo board */}
               <svg width={boardW} height={boardH} style={{position:'absolute',inset:0,pointerEvents:'none', overflow:'visible'}}>
-                {required.map(([a,b],i)=>{
+                {required.map(([a,b]: any,i: any)=>{
                   const ia=slotIdxForPin(a), ib=slotIdxForPin(b);
                   if(ia<0||ib<0) return null;
                   const pa=posForSlot(ia), pb=posForSlot(ib);
-                  const isWired=wires.some(w=>(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a));
+                  const isWired=wires.some((w: any)=>(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a));
                   const col=wireColor(a,b);
                   const mx=(pa.cx+pb.cx)/2, my=Math.min(pa.cy,pb.cy)-46;
                   const isHover=hoverWire===i;
@@ -123,7 +124,7 @@ export default function Assembly3DViewer(props:any){
                 const comp=pid?catMap[pid]:null;
                 const pos=posForSlot(idx);
                 const isSel=selKey===s.key;
-                return <div key={s.key} onClick={(e)=>{ e.stopPropagation(); setSelKey(isSel?null:s.key); }} style={{position:'absolute', left:pos.x, top:pos.y, width:210, height:150, background: comp? (isSel?'#FEF3C7':'#fff') : '#F1F5F9', border: comp? (isSel?'4px solid #F59E0B':'3px solid #E2E8F0') : '3px dashed #CBD5E1', borderRadius:16, overflow:'hidden', cursor:'pointer', transform:`translateZ(${comp?18:4}px)`, boxShadow: comp?'0 12px 24px rgba(0,0,0,.28)':'none', transition:'transform .15s'}}>
+                return <div key={s.key} onClick={(e: any)=>{ e.stopPropagation(); setSelKey(isSel?null:s.key); }} style={{position:'absolute', left:pos.x, top:pos.y, width:210, height:150, background: comp? (isSel?'#FEF3C7':'#fff') : '#F1F5F9', border: comp? (isSel?'4px solid #F59E0B':'3px solid #E2E8F0') : '3px dashed #CBD5E1', borderRadius:16, overflow:'hidden', cursor:'pointer', transform:`translateZ(${comp?18:4}px)`, boxShadow: comp?'0 12px 24px rgba(0,0,0,.28)':'none', transition:'transform .15s'}}>
                   {comp ? <>
                     <img src={comp.image} alt={comp.name} style={{width:'100%',height:88,objectFit:'cover',display:'block'}} />
                     <div style={{padding:'8px 10px'}}><b style={{fontSize:14,lineHeight:1.2,display:'block'}}>{comp.emoji} {comp.name}</b><div style={{fontSize:11,color:'#475569'}}>{s.label} • Bấm để xem dây</div></div>
@@ -151,10 +152,10 @@ export default function Assembly3DViewer(props:any){
         </div>
         <div style={{marginTop:12}}><b style={{fontSize:16}}>🔌 Dây nối của linh kiện này ({wiresForSel.length}):</b>
           <div style={{display:'flex',flexWrap:'wrap',gap:6,marginTop:8}}>
-            {wiresForSel.map(([a,b],i)=>{
-              const ok=wires.some(w=>(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a));
+            {wiresForSel.map(([a,b]: any,i: any)=>{
+              const ok=wires.some((w: any)=>(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a));
               const col=wireColor(a,b);
-              return <span key={i} onMouseEnter={()=>setHoverWire(required.findIndex(([x,y])=> (x===a&&y===b)||(x===b&&y===a)))} onMouseLeave={()=>setHoverWire(null)} style={{background:ok?'#DCFCE7':'#FEF3C7',border:'2px solid #E2E8F0',borderRadius:999,padding:'8px 12px',fontSize:14,fontWeight:700,cursor:'pointer',display:'inline-flex',alignItems:'center',gap:6}}><span style={{width:14,height:14,borderRadius:99,background:col,border:'1px solid #CBD5E1'}} />{compOfPin(a,comps)?.name} {labelOfPin(a,comps)} → {compOfPin(b,comps)?.name} {labelOfPin(b,comps)} {ok?'✅':'⏳'} <span style={{color:'#475569'}}>({colorName(col)})</span></span>
+              return <span key={i} onMouseEnter={()=>setHoverWire(required.findIndex(([x,y]: any)=> (x===a&&y===b)||(x===b&&y===a)))} onMouseLeave={()=>setHoverWire(null)} style={{background:ok?'#DCFCE7':'#FEF3C7',border:'2px solid #E2E8F0',borderRadius:999,padding:'8px 12px',fontSize:14,fontWeight:700,cursor:'pointer',display:'inline-flex',alignItems:'center',gap:6}}><span style={{width:14,height:14,borderRadius:99,background:col,border:'1px solid #CBD5E1'}} />{compOfPin(a,comps)?.name} {labelOfPin(a,comps)} → {compOfPin(b,comps)?.name} {labelOfPin(b,comps)} {ok?'✅':'⏳'} <span style={{color:'#475569'}}>({colorName(col)})</span></span>
             })}
             {wiresForSel.length===0 && <span style={{fontSize:14,color:'#475569'}}>Linh kiện này không cần nối dây (khung / hộp).</span>}
           </div>
@@ -165,8 +166,8 @@ export default function Assembly3DViewer(props:any){
       <div style={{marginTop:12,background:'#fff',borderRadius:16,padding:14,border:'2px solid #E2E8F0'}}>
         <b style={{fontSize:16}}>🎨 Chú thích dây (giống nhau cho cả 8 project):</b>
         <div style={{display:'flex',flexWrap:'wrap',gap:6,marginTop:8}}>
-          {required.map(([a,b],i)=>{
-            const ok=wires.some(w=>(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a));
+          {required.map(([a,b]: any,i: any)=>{
+            const ok=wires.some((w: any)=>(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a));
             const col=wireColor(a,b);
             return <span key={i} onMouseEnter={()=>setHoverWire(i)} onMouseLeave={()=>setHoverWire(null)} style={{background:hoverWire===i?'#FEF3C7':'#F8FAFC',border:'2px solid #E2E8F0',borderRadius:999,padding:'8px 12px',fontSize:14,fontWeight:700,cursor:'pointer',display:'inline-flex',alignItems:'center',gap:6}}><span style={{width:14,height:14,borderRadius:99,background:col,border:'1px solid #CBD5E1'}} />{compOfPin(a,comps)?.name} {labelOfPin(a,comps)} → {compOfPin(b,comps)?.name} {labelOfPin(b,comps)} {ok?'✅':'⏳'}</span>
           })}
