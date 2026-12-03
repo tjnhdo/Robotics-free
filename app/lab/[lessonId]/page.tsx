@@ -6,7 +6,7 @@ import Track from '@/components/lab/Track';
 import ProjectInfo from '@/components/lab/ProjectInfo';
 import projects from '@/data/projects.json';
 
-function shortTitle(p) {
+function shortTitle(p: any) {
   if (p.id === 'xe-tranh-vat-can') return 'Xe Tránh Vật Cản';
   if (p.id === 'nha-tu-dong') return 'Nhà Tự Động';
   if (p.id === 'quat-tu-dong') return 'Quạt Tự Động';
